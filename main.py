@@ -34,6 +34,8 @@ def check_line(line: str) -> None:
     assert line == line.strip() and "\n" not in line, "must be one line"
     assert 1 <= len(line) <= 280, "must fit the 1-280 character gate"
     assert line.strip(), "must not be only whitespace"
+    assert "  " not in line, "no double spaces"
+    line.encode("utf-8")  # must be valid UTF-8 text for the gate
     # The brief's winning shape: apologise and own it, confess the
     # standup theatre, and land the closing turn. Keep all three anchors
     # if the line is ever edited.
